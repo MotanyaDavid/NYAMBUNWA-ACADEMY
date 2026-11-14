@@ -756,7 +756,7 @@
           submitBtn.textContent = "Sending...";
           submitBtn.disabled = true;
 
-          fetch("http://localhost:5000/api/v1/admissions", {
+          fetch("https://nyambunwa-academy-backend.onrender.com/api/v1/admissions", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -795,7 +795,7 @@
             .catch((err) => {
               console.error(err);
               alert(
-                "Network error. Is the backend server running at http://localhost:5000 ?",
+                "Network error. Is the backend server running at https://nyambunwa-academy-backend.onrender.com ?",
               );
             })
             .finally(() => {
@@ -822,7 +822,7 @@
           btn.textContent = "Subscribing...";
           btn.disabled = true;
 
-          fetch("http://127.0.0.1:5000/api/v1/newsletter", {
+          fetch("https://nyambunwa-academy-backend.onrender.com/api/v1/newsletter", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email }),

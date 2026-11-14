@@ -35,7 +35,7 @@ app.config['WEBSITE_URL'] = os.environ.get('WEBSITE_URL', 'http://localhost:8000
 app.secret_key = Config.SECRET_KEY
 
 # CORS
-allowed_origins = os.environ.get('ALLOWED_ORIGINS', 'http://localhost:5000,http://127.0.0.1:5000,http://localhost:5500,http://127.0.0.1:5500,file://').split(',')
+allowed_origins = os.environ.get('ALLOWED_ORIGINS', 'https://nyambunwa-academy-backend.onrender.com,https://nyambunwa-academy-backend.onrender.com,http://localhost:5500,http://127.0.0.1:5500,file://').split(',')
 CORS(app, origins=allowed_origins)
 
 # CSRF Protection
@@ -182,7 +182,7 @@ def send_admin_notification(submission_type, data):
     body = f"A new {submission_type} form has been submitted.\n\n"
     for key, value in data.items():
         body += f"{key.replace('_', ' ').title()}: {value}\n"
-    body += f"\nView in dashboard: http://localhost:5000/admin/dashboard"
+    body += f"\nView in dashboard: https://nyambunwa-academy-backend.onrender.com/admin/dashboard"
     send_email(Config.SCHOOL_EMAIL, subject, body)
 
 # ============================================
@@ -196,7 +196,7 @@ def add_security_headers(response):
     response.headers['X-Frame-Options'] = 'DENY'
     response.headers['X-XSS-Protection'] = '1; mode=block'
     response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
-    response.headers['Content-Security-Policy'] = "default-src 'self'; connect-src 'self' http://localhost:5000 http://127.0.0.1:5000 http://localhost:5500 http://127.0.0.1:5500; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; frame-src https://www.google.com https://www.youtube.com;"
+    response.headers['Content-Security-Policy'] = "default-src 'self'; connect-src 'self' https://nyambunwa-academy-backend.onrender.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; frame-src https://www.google.com https://www.youtube.com;"
     response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
     response.headers['Permissions-Policy'] = 'geolocation=(), microphone=(), camera=()'
     return response
@@ -786,8 +786,8 @@ if __name__ == '__main__':
     
     print(f"\n{'='*50}")
     print(f"  {Config.SCHOOL_NAME} BACKEND")
-    print(f"  Running at: http://localhost:5000")
-    print(f"  Admin Panel: http://localhost:5000/admin")
+    print(f"  Running at: https://nyambunwa-academy-backend.onrender.com")
+    print(f"  Admin Panel: https://nyambunwa-academy-backend.onrender.com/admin")
     print(f"  Debug Mode: {debug_mode}")
     print(f"{'='*50}\n")
     app.run(debug=debug_mode, port=5000, host='0.0.0.0')
