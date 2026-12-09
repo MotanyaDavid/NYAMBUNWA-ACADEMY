@@ -292,7 +292,7 @@ const schoolData = {
       },
       {
         name: "Fees Structure 2027",
-        file: "assets/downloads/fee-structure-2027.pdf",
+        file: "assets/downloads/fees-structure-2027.pdf",
       },
     ],
     policies: [
