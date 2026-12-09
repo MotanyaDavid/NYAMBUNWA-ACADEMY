@@ -287,12 +287,12 @@ const schoolData = {
     ],
     academic: [
       {
-        name: "Term Dates Calendar",
-        file: "assets/downloads/term-dates-2026.pdf",
+        name: "KJSEA Results 2026",
+        file: "assets/downloads/kjsea-results-2026.pdf",
       },
       {
-        name: "Approved Book List",
-        file: "assets/downloads/booklist-2026.pdf",
+        name: "Fees Structure 2027",
+        file: "assets/downloads/fee-structure-2027.pdf",
       },
     ],
     policies: [
