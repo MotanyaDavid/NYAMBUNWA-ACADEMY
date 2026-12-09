@@ -277,8 +277,8 @@ const schoolData = {
         file: "assets/downloads/admission-form.pdf",
       },
       {
-        name: "Fee Structure 2026",
-        file: "assets/downloads/fee-structure-2026.pdf",
+        name: "Fees Structure 2027",
+        file: "assets/downloads/fees-structure-2027.pdf",
       },
       {
         name: "Admission Checklist",
