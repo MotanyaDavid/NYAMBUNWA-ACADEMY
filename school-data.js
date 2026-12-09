@@ -11,7 +11,7 @@ const schoolData = {
   tagline: "Nurturing Excellence, Building Character, Shaping Future Leaders",
   shortDescription:
     "Nyambunwa Academy is a private day and boarding school offering the Competency-Based Curriculum (CBC) from Kindergarten through Grade 9. We provide a holistic education that develops academically excellent, morally grounded, and socially responsible learners in a safe, nurturing environment.",
-  foundingYear: "[]",
+  foundingYear: "",
   schoolType: "Private Day and Boarding School",
   affiliation: "Kenya Private Schools Association (KPSA)",
 
@@ -140,34 +140,34 @@ const schoolData = {
 
   // --- SCHOOL STATISTICS ---
   stats: {
-    yearsOfExcellence: "[UPDATE LATER]",
-    totalStudents: "[UPDATE LATER]",
-    teachingStaff: "[UPDATE LATER]",
-    nonTeachingStaff: "[UPDATE LATER]",
-    studentTeacherRatio: "[UPDATE LATER]",
-    averageClassSize: "[UPDATE LATER]",
-    passRate: "[UPDATE LATER]",
-    clubsAndSocieties: "[UPDATE LATER]",
-    sportsDisciplines: "[UPDATE LATER]",
+    yearsOfExcellence: "",
+    totalStudents: "",
+    teachingStaff: "",
+    nonTeachingStaff: "",
+    studentTeacherRatio: "",
+    averageClassSize: "",
+    passRate: "",
+    clubsAndSocieties: "",
+    sportsDisciplines: "",
   },
 
   // --- LEADERSHIP TEAM ---
   leadership: [
     {
-      name: "[UPDATE LATER - Principal Name]",
+      name: "",
       title: "School Director & Principal",
-      bio: "[UPDATE LATER - Principal bio]",
+      bio: "",
       image: "assets/images/staff/principal.jpg",
-      quote: "[UPDATE LATER - Principal quote]",
+      quote: "",
     },
   ],
 
   // --- TESTIMONIALS ---
   testimonials: [
     {
-      quote: "[UPDATE LATER - Parent testimonial]",
-      parentName: "[UPDATE LATER]",
-      childInfo: "[UPDATE LATER]",
+      quote: "",
+      parentName: "",
+      childInfo: "",
       image: "assets/images/testimonials/parent-1.jpg",
     },
   ],
@@ -189,11 +189,11 @@ const schoolData = {
   // --- UPCOMING EVENTS ---
   upcomingEvents: [
     {
-      date: "[UPDATE LATER - YYYY-MM-DD]",
-      title: "[UPDATE LATER - Event title]",
-      description: "[UPDATE LATER - Event description]",
-      time: "[UPDATE LATER]",
-      location: "[UPDATE LATER]",
+      date: "",
+      title: "",
+      description: "",
+      time: "",
+      location: "",
     },
   ],
 
@@ -342,7 +342,7 @@ const schoolData = {
       icon: "fa-solid fa-user-graduate",
       description:
         "Access your timetable, assignments, grades, and learning resources.",
-      url: "[UPDATE LATER]",
+      url: "",
       buttonText: "Student Login",
     },
     {
@@ -350,7 +350,7 @@ const schoolData = {
       icon: "fa-solid fa-people-roof",
       description:
         "Track your child's academic progress, fee balance, and attendance.",
-      url: "[UPDATE LATER]",
+      url: "",
       buttonText: "Parent Login",
     },
     {
@@ -358,7 +358,7 @@ const schoolData = {
       icon: "fa-solid fa-chalkboard-user",
       description:
         "Access internal resources, submit reports, and manage student records.",
-      url: "[UPDATE LATER]",
+      url: "",
       buttonText: "Staff Login",
     },
   ],
