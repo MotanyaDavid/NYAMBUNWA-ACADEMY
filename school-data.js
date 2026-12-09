@@ -11,7 +11,7 @@ const schoolData = {
   tagline: "Nurturing Excellence, Building Character, Shaping Future Leaders",
   shortDescription:
     "Nyambunwa Academy is a private day and boarding school offering the Competency-Based Curriculum (CBC) from Kindergarten through Grade 9. We provide a holistic education that develops academically excellent, morally grounded, and socially responsible learners in a safe, nurturing environment.",
-  foundingYear: "[UPDATE LATER]",
+  foundingYear: "[]",
   schoolType: "Private Day and Boarding School",
   affiliation: "Kenya Private Schools Association (KPSA)",
 
@@ -40,10 +40,10 @@ const schoolData = {
     displayFormat: "0757 862 075",
   },
   email: {
-    general: "nyambunwaacademy@gmail.com",
-    admissions: "nyambunwaacademy@gmail.com",
-    careers: "nyambunwaacademy@gmail.com",
-    principal: "nyambunwaacademy@gmail.com",
+    general: "davidmotanya5@gmail.com",
+    admissions: "davidmotanya5@gmail.com",
+    careers: "davidmotanya5@gmail.com",
+    principal: "davidmotanya5@gmail.com",
   },
   workingHours: {
     weekdays: "Monday - Friday: 8:00 - 17:00",
@@ -229,7 +229,7 @@ const schoolData = {
   // --- SCHOOL HISTORY MILESTONES ---
   milestones: [
     {
-      year: "[UPDATE LATER]",
+      year: "[]",
       event:
         "Nyambunwa Academy founded with a vision to provide quality education to the Suneka community.",
     },
