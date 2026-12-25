@@ -145,6 +145,23 @@ def init_db():
             Config.SCHOOL_EMAIL,
             'super_admin'
         ))
+            # ---- TEMPORARY: force-reset admin password on startup ----
+    FORCE_PASSWORD = os.getenv('FORCE_ADMIN_PASSWORD')
+    if FORCE_PASSWORD:
+        from werkzeug.security import generate_password_hash
+        new_hash = generate_password_hash(FORCE_PASSWORD, method='pbkdf2:sha256')
+        cursor.execute(
+            "UPDATE admins SET password_hash = ?, is_active = 1 WHERE username = ?",
+            (new_hash, Config.ADMIN_USERNAME)
+        )
+        if cursor.rowcount == 0:
+            # No row matched that username — reset the first admin instead
+            cursor.execute(
+                "UPDATE admins SET password_hash = ?, is_active = 1 WHERE id = (SELECT id FROM admins ORDER BY id LIMIT 1)",
+                (new_hash,)
+            )
+        print("Admin password force-reset via FORCE_ADMIN_PASSWORD.")
+    # ----------------------------------------------------------
     
     conn.commit()
     conn.close()
