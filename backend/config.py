@@ -13,8 +13,8 @@ class Config:
         # Use a production path if deployed on Render, otherwise use local
     DATABASE = os.environ.get('DATABASE_URL', os.path.join(os.path.dirname(__file__), 'nyambunwa.db'))
     
-    ADMIN_USERNAME = os.environ.get('ADMIN_USERNAME', 'admin')
-    ADMIN_PASSWORD_HASH = os.environ.get('ADMIN_PASSWORD_HASH', '')
+    ADMIN_USERNAME = os.environ.get('ADMIN_USERNAME', 'Motanya')
+    ADMIN_PASSWORD_HASH = os.environ.get('ADMIN_PASSWORD_HASH', 'Nyambunwa@cademyWeb!')
     
     # Email settings
     MAIL_SERVER = 'smtp.gmail.com'

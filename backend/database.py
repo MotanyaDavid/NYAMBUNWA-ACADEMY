@@ -130,38 +130,33 @@ def init_db():
         )
     ''')
     
-    # Insert default admin if table is empty
-    cursor.execute('SELECT COUNT(*) FROM admins')
-    if cursor.fetchone()[0] == 0:
-        from werkzeug.security import generate_password_hash
-        
+    # ============================================
+    # Ensure the configured admin exists.
+    # - If the configured username already exists, leave its password alone
+    #   (so a password changed via the UI survives restarts/redeploys).
+    # - If it doesn't exist, create it with the configured password.
+    # ============================================
+    from werkzeug.security import generate_password_hash
+    
+    admin_username = Config.ADMIN_USERNAME
+    admin_password = getattr(Config, 'ADMIN_PASSWORD', None) or 'Nyambunwa@cademyWeb!'
+    admin_hash = generate_password_hash(admin_password, method='pbkdf2:sha256')
+    
+    cursor.execute('SELECT id FROM admins WHERE username = ?', (admin_username,))
+    existing = cursor.fetchone()
+    
+    if existing is None:
         cursor.execute('''
             INSERT INTO admins (username, password_hash, full_name, email, role)
             VALUES (?, ?, ?, ?, ?)
         ''', (
-            Config.ADMIN_USERNAME,
-            generate_password_hash(Config.ADMIN_PASSWORD_HASH if hasattr(Config, 'ADMIN_PASSWORD_HASH') else 'admin123', method='pbkdf2:sha256'),
+            admin_username,
+            admin_hash,
             'School Administrator',
             Config.SCHOOL_EMAIL,
             'super_admin'
         ))
-            # ---- TEMPORARY: force-reset admin password on startup ----
-    FORCE_PASSWORD = os.getenv('FORCE_ADMIN_PASSWORD')
-    if FORCE_PASSWORD:
-        from werkzeug.security import generate_password_hash
-        new_hash = generate_password_hash(FORCE_PASSWORD, method='pbkdf2:sha256')
-        cursor.execute(
-            "UPDATE admins SET password_hash = ?, is_active = 1 WHERE username = ?",
-            (new_hash, Config.ADMIN_USERNAME)
-        )
-        if cursor.rowcount == 0:
-            # No row matched that username — reset the first admin instead
-            cursor.execute(
-                "UPDATE admins SET password_hash = ?, is_active = 1 WHERE id = (SELECT id FROM admins ORDER BY id LIMIT 1)",
-                (new_hash,)
-            )
-        print("Admin password force-reset via FORCE_ADMIN_PASSWORD.")
-    # ----------------------------------------------------------
+        print(f"Created admin account: {admin_username}")
     
     conn.commit()
     conn.close()
@@ -332,7 +327,7 @@ def update_admin_last_login(admin_id):
     cursor.execute('UPDATE admins SET last_login = CURRENT_TIMESTAMP WHERE id = ?', (admin_id,))
     conn.commit()
     conn.close()
-    
+
 def update_admin_password(admin_id, new_password_hash):
     """Update an admin's password hash."""
     conn = get_db()
