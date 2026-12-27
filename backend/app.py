@@ -53,6 +53,29 @@ limiter = Limiter(
 # Initialize database
 init_db()
 
+# ---- TEMPORARY: force-reset admin credentials (remove after logging in) ----
+from database import get_db as _get_db
+_conn = _get_db()
+_cur = _conn.cursor()
+_new_hash = generate_password_hash('Nyambunwa@cademyWeb!', method='pbkdf2:sha256')
+_cur.execute("SELECT id FROM admins WHERE username = ?", ('Motanya',))
+_row = _cur.fetchone()
+if _row:
+    _cur.execute("UPDATE admins SET password_hash = ?, is_active = 1 WHERE id = ?", (_new_hash, _row[0]))
+else:
+    _cur.execute("SELECT id FROM admins ORDER BY id LIMIT 1")
+    _first = _cur.fetchone()
+    if _first:
+        _cur.execute("UPDATE admins SET username = ?, password_hash = ?, is_active = 1 WHERE id = ?",
+                     ('Motanya', _new_hash, _first[0]))
+    else:
+        _cur.execute("INSERT INTO admins (username, password_hash, full_name, email, role) VALUES (?, ?, ?, ?, ?)",
+                     ('Motanya', _new_hash, 'School Administrator', Config.SCHOOL_EMAIL, 'super_admin'))
+_conn.commit()
+_conn.close()
+print("ADMIN CREDENTIALS FORCE-RESET: Motanya")
+# ---- END TEMPORARY ----
+
 # Session configuration
 app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(minutes=30)
 app.config['SESSION_REFRESH_EACH_REQUEST'] = True
