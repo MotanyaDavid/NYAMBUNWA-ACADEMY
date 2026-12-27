@@ -332,6 +332,17 @@ def update_admin_last_login(admin_id):
     cursor.execute('UPDATE admins SET last_login = CURRENT_TIMESTAMP WHERE id = ?', (admin_id,))
     conn.commit()
     conn.close()
+    
+def update_admin_password(admin_id, new_password_hash):
+    """Update an admin's password hash."""
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute(
+        "UPDATE admins SET password_hash = ? WHERE id = ?",
+        (new_password_hash, admin_id)
+    )
+    conn.commit()
+    conn.close()
 
 def get_all_admins():
     """Get all admin users."""

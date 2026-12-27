@@ -26,7 +26,7 @@ from database import (
     init_db, save_contact, save_admission, save_career, save_newsletter,
     save_reply, update_status, get_all_submissions, get_submission,
     get_replies_for_submission, get_stats, get_admin_by_username,
-    update_admin_last_login, get_table_name
+    update_admin_last_login, get_table_name, update_admin_password
 )
 
 app = Flask(__name__)
@@ -53,28 +53,6 @@ limiter = Limiter(
 # Initialize database
 init_db()
 
-# ---- TEMPORARY: force-reset admin credentials (remove after logging in) ----
-from database import get_db as _get_db
-_conn = _get_db()
-_cur = _conn.cursor()
-_new_hash = generate_password_hash('Nyambunwa@cademyWeb!', method='pbkdf2:sha256')
-_cur.execute("SELECT id FROM admins WHERE username = ?", ('Motanya',))
-_row = _cur.fetchone()
-if _row:
-    _cur.execute("UPDATE admins SET password_hash = ?, is_active = 1 WHERE id = ?", (_new_hash, _row[0]))
-else:
-    _cur.execute("SELECT id FROM admins ORDER BY id LIMIT 1")
-    _first = _cur.fetchone()
-    if _first:
-        _cur.execute("UPDATE admins SET username = ?, password_hash = ?, is_active = 1 WHERE id = ?",
-                     ('Motanya', _new_hash, _first[0]))
-    else:
-        _cur.execute("INSERT INTO admins (username, password_hash, full_name, email, role) VALUES (?, ?, ?, ?, ?)",
-                     ('Motanya', _new_hash, 'School Administrator', Config.SCHOOL_EMAIL, 'super_admin'))
-_conn.commit()
-_conn.close()
-print("ADMIN CREDENTIALS FORCE-RESET: Motanya")
-# ---- END TEMPORARY ----
 
 # Session configuration
 app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(minutes=30)
@@ -513,6 +491,49 @@ def dashboard():
                           stats=stats,
                           recent=recent)
 
+@app.route('/admin/change-password', methods=['GET', 'POST'])
+@login_required
+def change_password():
+    """Allow the logged-in admin to change their own password."""
+    if request.method == 'POST':
+        current_password = request.form.get('current_password', '')
+        new_password = request.form.get('new_password', '')
+        confirm_password = request.form.get('confirm_password', '')
+
+        admin = get_admin_by_username(session.get('admin_username'))
+        if not admin:
+            session.clear()
+            return redirect(url_for('login_page'))
+
+        if not check_password_hash(admin['password_hash'], current_password):
+            return render_template('admin/change_password.html',
+                                   error='Current password is incorrect.')
+
+        if len(new_password) < 8:
+            return render_template('admin/change_password.html',
+                                   error='New password must be at least 8 characters.')
+
+        if new_password != confirm_password:
+            return render_template('admin/change_password.html',
+                                   error='New passwords do not match.')
+
+        if new_password == current_password:
+            return render_template('admin/change_password.html',
+                                   error='New password must be different from current.')
+
+        update_admin_password(
+            admin['id'],
+            generate_password_hash(new_password, method='pbkdf2:sha256')
+        )
+
+        audit_log('password_changed', 'Admin changed their own password')
+        app.logger.info(f"Admin {admin['username']} changed password")
+
+        return render_template('admin/change_password.html',
+                               success='Password changed successfully.')
+
+    return render_template('admin/change_password.html')
+
 @app.route('/admin/<submission_type>')
 @login_required
 def view_submissions(submission_type):
@@ -769,6 +790,7 @@ def export_submissions_pdf(submission_type):
     
     audit_log('export', f'Exported {submission_type} data to PDF')
     return send_file(buffer, as_attachment=True, download_name=f'nyambunwa-{submission_type}-export.pdf', mimetype='application/pdf')
+
 @app.route('/admin/audit-log')
 @login_required
 def view_audit_log():
