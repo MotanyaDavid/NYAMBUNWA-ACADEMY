@@ -8,8 +8,8 @@
     // ---- CONFIG ----
     var POSTER_PATH = '/assets/images/New%20year.jpeg'; // "New year.jpeg" (space encoded)
     var ALT_TEXT    = 'Happy New Year 2027 from Nyambunwa Academy';
-    var MIN_SHOW_MS = 6000;   // minimum time visible (click dismisses earlier)
-    var MAX_SHOW_MS = 9000;   // hard cutoff in case page never finishes loading
+    var MIN_SHOW_MS = 12000;   // minimum time visible (click dismisses earlier)
+    var MAX_SHOW_MS = 15000;   // hard cutoff in case page never finishes loading
     // ----------------
 
     // Testing shortcuts: ?splash=1 forces show, ?splash=0 skips
