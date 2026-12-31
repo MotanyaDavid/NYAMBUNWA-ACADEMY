@@ -1,93 +1,109 @@
 /* ============================================
-   Nyambunwa Academy — Splash Screen
+   Nyambunwa Academy — New Year 2027 Poster Splash
    Shows once per browser session on page load.
    ============================================ */
 (function () {
     'use strict';
 
-    // ---- CONFIG (edit these) ----
-    var LOGO_PATH   = 'assets/images/NYAMBUNWALOGOv2.jpg';  // ← change to your actual crest filename
-    var SITE_NAME   = 'Nyambunwa Academy';
-    var TAGLINE     = 'Excel for Scholarship';
-    var MIN_SHOW_MS = 1600;   // minimum time splash stays visible
-    var MAX_SHOW_MS = 3500;   // hard cutoff in case page never finishes loading
-    // ----------------------------
+    // ---- CONFIG ----
+    var POSTER_PATH = '/assets/images/New%20year.jpeg'; // "New year.jpeg" (space encoded)
+    var ALT_TEXT    = 'Happy New Year 2027 from Nyambunwa Academy';
+    var MIN_SHOW_MS = 1500;   // minimum time visible (click dismisses earlier)
+    var MAX_SHOW_MS = 3000;   // hard cutoff in case page never finishes loading
+    // ----------------
 
-    // Testing shortcuts: add ?splash=1 to force show, ?splash=0 to skip
+    // Testing shortcuts: ?splash=1 forces show, ?splash=0 skips
     var params = new URLSearchParams(window.location.search);
     if (params.get('splash') === '0') return;
     var forceShow = params.get('splash') === '1';
 
-    // Skip if already shown this session (unless forced)
+    // Only once per browser session (unless forced)
     if (!forceShow && sessionStorage.getItem('splashShown') === '1') return;
 
-    // Inject styles once
+    // Inject CSS once
     if (!document.getElementById('nas-splash-styles')) {
         var css = document.createElement('style');
         css.id = 'nas-splash-styles';
         css.textContent = [
             '#nas-splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;',
-            'background:#1e3a5f;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif;',
-            'opacity:1;transition:opacity .45s ease;overflow:hidden}',
+            'background:radial-gradient(circle at 50% 35%,#0d2b7a 0%,#061747 65%,#030d2b 100%);',
+            'padding:16px;box-sizing:border-box;opacity:1;transition:opacity .45s ease;overflow:hidden;cursor:pointer}',
             '#nas-splash.is-out{opacity:0;pointer-events:none}',
-            '#nas-splash .nas-inner{text-align:center;padding:24px;max-width:560px;width:100%}',
-            '#nas-splash .nas-logo{width:clamp(120px,20vw,220px);height:auto;margin:0 auto 20px;display:block;',
-            'animation:nasPulse 1.6s ease-in-out infinite;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}',
-            '#nas-splash .nas-fallback{width:clamp(96px,18vw,160px);height:clamp(96px,18vw,160px);',
-            'margin:0 auto 20px;border-radius:50%;background:#f4c542;color:#1e3a5f;display:none;',
-            'align-items:center;justify-content:center;font-size:2rem;font-weight:800;letter-spacing:.05em;',
-            'animation:nasPulse 1.6s ease-in-out infinite}',
-            '#nas-splash .nas-name{font-size:1.5rem;font-weight:700;letter-spacing:.02em;margin:0}',
-            '#nas-splash .nas-tag{font-size:.95rem;color:#f4c542;margin-top:8px;letter-spacing:.05em}',
-            '@keyframes nasPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.04);opacity:.9}}',
-            '@media (prefers-reduced-motion:reduce){#nas-splash .nas-logo,#nas-splash .nas-fallback{animation:none}}',
+            '#nas-splash .nas-poster-wrap{position:relative;display:flex;align-items:center;justify-content:center;',
+            'max-width:100%;max-height:100%}',
+            '#nas-splash .nas-poster{max-width:min(92vw,520px);max-height:86vh;width:auto;height:auto;',
+            'object-fit:contain;border-radius:14px;display:block;',
+            'box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 2px rgba(244,197,66,.35);',
+            'animation:nasFadeIn .45s ease-out}',
+            '#nas-splash .nas-hint{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);',
+            'white-space:nowrap;font-family:Inter,system-ui,sans-serif;font-size:.78rem;',
+            'color:rgba(255,255,255,.8);letter-spacing:.04em}',
+            '#nas-splash .nas-close{position:absolute;top:-14px;right:-14px;width:34px;height:34px;',
+            'border-radius:50%;border:none;background:#f4c542;color:#061747;font-size:1.1rem;font-weight:700;',
+            'cursor:pointer;display:flex;align-items:center;justify-content:center;',
+            'box-shadow:0 4px 14px rgba(0,0,0,.45);line-height:1}',
+            '#nas-splash .nas-fallback{display:none;max-width:460px;text-align:center;color:#fff;',
+            'font-family:Inter,system-ui,sans-serif;padding:32px 24px;border-radius:16px;',
+            'background:rgba(255,255,255,.06);border:1px solid rgba(244,197,66,.4)}',
+            '#nas-splash .nas-fallback h2{margin:0 0 8px;font-size:1.6rem;color:#f4c542}',
+            '#nas-splash .nas-fallback p{margin:0;font-size:1rem;line-height:1.5}',
+            '@keyframes nasFadeIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}',
+            '@media (max-width:600px){',
+            '#nas-splash{padding:10px}',
+            '#nas-splash .nas-poster{max-width:96vw;max-height:82vh;border-radius:10px}',
+            '#nas-splash .nas-hint{bottom:-28px;font-size:.72rem}',
+            '#nas-splash .nas-close{top:-10px;right:-6px;width:30px;height:30px;font-size:1rem}',
+            '}',
+            '@media (prefers-reduced-motion:reduce){#nas-splash .nas-poster{animation:none}}',
             'html.nas-lock{overflow:hidden}'
         ].join('');
         document.head.appendChild(css);
     }
 
-    // Lock scrolling while splash is up
     document.documentElement.classList.add('nas-lock');
 
-    // Build splash element
+    // Build splash
     var splash = document.createElement('div');
     splash.id = 'nas-splash';
     splash.setAttribute('role', 'dialog');
-    splash.setAttribute('aria-label', SITE_NAME + ' is loading');
+    splash.setAttribute('aria-label', ALT_TEXT);
 
-    var inner = document.createElement('div');
-    inner.className = 'nas-inner';
+    var wrap = document.createElement('div');
+    wrap.className = 'nas-poster-wrap';
 
     var img = document.createElement('img');
-    img.className = 'nas-logo';
-    img.src = LOGO_PATH;
-    img.alt = SITE_NAME;
+    img.className = 'nas-poster';
+    img.src = POSTER_PATH;
+    img.alt = ALT_TEXT;
+
+    var closeBtn = document.createElement('button');
+    closeBtn.className = 'nas-close';
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'Close splash screen');
+    closeBtn.innerHTML = '&times;';
+
+    var hint = document.createElement('div');
+    hint.className = 'nas-hint';
+    hint.textContent = 'Tap anywhere to continue';
 
     var fallback = document.createElement('div');
     fallback.className = 'nas-fallback';
-    fallback.textContent = 'NA';
+    fallback.innerHTML = '<h2>Happy New Year 2027</h2><p>Warm wishes from Nyambunwa Academy</p>';
 
-    // If logo file is missing or slow, show the NA badge instead
+    // If poster fails to load, show text fallback
     img.addEventListener('error', function () {
         img.style.display = 'none';
-        fallback.style.display = 'flex';
+        closeBtn.style.display = 'none';
+        hint.style.display = 'none';
+        fallback.style.display = 'block';
+        wrap.appendChild(fallback);
     });
 
-    var name = document.createElement('div');
-    name.className = 'nas-name';
-    name.textContent = SITE_NAME;
+    wrap.appendChild(img);
+    wrap.appendChild(closeBtn);
+    wrap.appendChild(hint);
+    splash.appendChild(wrap);
 
-    var tag = document.createElement('div');
-    tag.className = 'nas-tag';
-    tag.textContent = TAGLINE;
-
-    inner.appendChild(img);
-    inner.appendChild(fallback);
-    inner.appendChild(name);
-    inner.appendChild(tag);
-    splash.appendChild(inner);
-
-    // Insert as the first child of <body> so it covers everything
     function mount() {
         if (!document.body) return;
         document.body.insertBefore(splash, document.body.firstChild);
@@ -95,7 +111,7 @@
     if (document.body) mount();
     else document.addEventListener('DOMContentLoaded', mount);
 
-    // Hide logic
+    // Dismiss logic
     var hidden = false;
     function hide() {
         if (hidden) return;
@@ -108,16 +124,22 @@
         }, 500);
     }
 
-    // Hide when page is loaded AND min time has passed
+    // Allow immediate dismissal on click / close button / Escape
+    splash.addEventListener('click', hide);
+    closeBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        hide();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') hide();
+    });
+
+    // Auto-hide after minimum time + page load
     setTimeout(function () {
         if (document.readyState === 'complete') hide();
         else window.addEventListener('load', hide);
     }, MIN_SHOW_MS);
 
-    // Hard cutoff — never block longer than MAX_SHOW_MS
+    // Hard safety cutoff
     setTimeout(hide, MAX_SHOW_MS);
-
-    // Click / tap / key dismisses early
-    splash.addEventListener('click', hide);
-    splash.addEventListener('keydown', hide);
 })();
